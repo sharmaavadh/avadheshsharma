@@ -1,0 +1,31 @@
+title: "My Blog"
+description: "Thoughts, ideas, and explorations."
+author: "Your Name"
+email: your@email.com
+url: "https://yourusername.github.io"
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Pagination
+paginate: 5
+paginate_path: "/page:num/"
+
+# Exclude from processing
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+
+# Social links (optional)
+github_username: yourusername
+twitter_username: yourusername
+linkedin_username: yourusername

@@ -1,0 +1,45 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+  <p class="hero-kicker">Est. {{ site.time | date: '%Y' }}</p>
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-sub">{{ site.description }}</p>
+</section>
+
+<div class="post-grid">
+  {% for post in paginator.posts %}
+  <article class="post-card">
+    {% if post.category %}
+    <div class="post-card-category">{{ post.category }}</div>
+    {% endif %}
+    <h2 class="post-card-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </h2>
+    {% if post.excerpt %}
+    <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 160 }}</p>
+    {% endif %}
+    <div class="post-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      {% if post.reading_time %}
+      <span class="post-meta-sep">·</span>
+      <span>{{ post.reading_time }} min read</span>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+<div style="text-align:center; padding: 3rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; border-top: 1px solid var(--rule);">
+  {% if paginator.previous_page %}
+  <a href="{{ paginator.previous_page_path | relative_url }}" style="margin-right: 2rem;">← Newer</a>
+  {% endif %}
+  <span style="color: var(--muted);">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+  {% if paginator.next_page %}
+  <a href="{{ paginator.next_page_path | relative_url }}" style="margin-left: 2rem;">Older →</a>
+  {% endif %}
+</div>
+{% endif %}
